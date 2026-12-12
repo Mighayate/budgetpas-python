@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Laporan{% endblock %}
+{% block heading %}Laporan Pengeluaran{% endblock %}
+{% block subtitle %}Ke mana uangmu pergi?{% endblock %}
+
+{% block content %}
+<form method="get" class="panel inline-form">
+  <label>Dari <input type="date" name="dari" value="{{ start }}"></label>
+  <label>Sampai <input type="date" name="sampai" value="{{ end }}"></label>
+  <button class="btn small">Terapkan</button>
+  <a class="btn-link" href="{{ url_for('reports.index') }}">Reset</a>
+</form>
+
+<section class="cards three">
+  <div class="card"><small>Total Pemasukan</small><strong class="plus">{{ total_income|rupiah }}</strong></div>
+  <div class="card"><small>Total Pengeluaran</small><strong class="minus">{{ total_expense|rupiah }}</strong></div>
+  <div class="card"><small>Selisih</small><strong class="blue">{{ net|rupiah }}</strong></div>
+</section>
+
+<section class="grid-2">
+  <div class="panel"><h2>Pengeluaran per Kategori</h2>
+    {% if cats %}<div class="chart-box"><canvas id="bar"></canvas></div>{% else %}<p class="muted">Belum ada data.</p>{% endif %}</div>
+  <div class="panel"><h2>Rincian Persentase</h2>
+    <table><tr><th>Kategori</th><th class="right">Nominal</th><th class="right">%</th></tr>
+      {% for c in cats %}<tr><td>{{ c.category|icon }} {{ c.category }}</td><td class="right">{{ c.amount|rupiah }}</td>
+        <td class="right">{{ (c.amount / total_expense * 100)|round(1) }}%</td></tr>{% endfor %}</table>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel"><h2>Tren Bulanan</h2>
+    {% if month_labels %}<div class="chart-box"><canvas id="line"></canvas></div>{% else %}<p class="muted">Belum ada data.</p>{% endif %}</div>
+  <div class="panel tip"><h2>📈 Analisis Otomatis</h2><p>{{ analysis }}</p></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+  {% if cats %}drawBar("bar", {{ chart_labels|tojson }}, {{ chart_values|tojson }}, {{ chart_colors|tojson }});{% endif %}
+  {% if month_labels %}drawLine("line", {{ month_labels|tojson }}, {{ month_values|tojson }});{% endif %}
+</script>
+{% endblock %}

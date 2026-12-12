@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Pengaturan{% endblock %}
+{% block heading %}Pengaturan & Data{% endblock %}
+{% block subtitle %}Profil, cadangan, dan reset data{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Profil Mahasiswa</h2>
+  <form method="post" action="{{ url_for('settings.save_profile') }}" class="form-row">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Nama <input name="name" value="{{ profile.name }}"></label>
+    <label>Status <input name="role" value="{{ profile.role }}"></label>
+    <label>Uang saku bulanan <input name="allowance" data-rupiah value="{{ profile.monthlyAllowance|rupiah }}"></label>
+    <button class="btn">Simpan Profil</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Manajemen Data</h2>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('settings.export_json') }}">📥 Ekspor Data (JSON)</a>
+    <form method="post" action="{{ url_for('settings.import_json') }}" enctype="multipart/form-data" class="inline-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="file" name="file" accept=".json" required><button class="btn">📤 Impor Data</button></form>
+    <form method="post" action="{{ url_for('settings.reset_dummy') }}" data-confirm="Kembalikan ke data dummy? Data saat ini akan hilang.">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn secondary">↺ Reset ke Data Dummy</button></form>
+    <form method="post" action="{{ url_for('settings.clear_all') }}" data-confirm="Hapus SEMUA data? Tindakan ini tidak bisa dibatalkan.">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn danger">Kosongkan Data</button></form>
+  </div>
+</section>
+{% endblock %}

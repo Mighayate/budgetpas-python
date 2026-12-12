@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tx_item %}
+{% block title %}Catat Transaksi{% endblock %}
+{% block heading %}Catat Transaksi{% endblock %}
+{% block subtitle %}Catat pemasukan dan pengeluaran harianmu{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <form method="post" class="form-grid">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="segmented">
+      <label><input type="radio" name="kind" value="Pengeluaran" {{ 'checked' if default_kind == 'Pengeluaran' }}><span>↘ Pengeluaran</span></label>
+      <label><input type="radio" name="kind" value="Pemasukan"><span>↗ Pemasukan</span></label>
+    </div>
+    <label>Tanggal <input type="date" name="tx_date" value="{{ default_date }}" required></label>
+    <label>Kategori
+      <select name="category" required>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <label>Nominal <input name="amount" data-rupiah required placeholder="Rp 0"></label>
+    <label class="wide">Catatan (opsional) <input name="note" maxlength="200" placeholder="mis. Makan siang di kantin"></label>
+    <button class="btn">Simpan Transaksi</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="row-between"><h2>Riwayat Transaksi</h2>
+    <form method="get" class="inline-form">
+      <input name="q" value="{{ q }}" placeholder="Cari catatan / kategori">
+      <select name="jenis">
+        <option value="">Semua</option>
+        <option value="Pemasukan" {{ 'selected' if kind_filter == 'Pemasukan' }}>Pemasukan</option>
+        <option value="Pengeluaran" {{ 'selected' if kind_filter == 'Pengeluaran' }}>Pengeluaran</option>
+      </select>
+      <button class="btn small">Cari</button>
+    </form>
+  </div>
+  <ul class="tx-list">{% for t in rows %}{{ tx_item(t, deletable=True) }}{% else %}<li class="muted">Tidak ada transaksi.</li>{% endfor %}</ul>
+</section>
+{% endblock %}

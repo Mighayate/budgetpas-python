@@ -1,0 +1,20 @@
+{# Potongan tampilan yang dipakai berulang di banyak halaman #}
+{% macro progress(pct, color) %}
+<div class="progress"><div class="progress-bar" style="width: {{ [pct, 100]|min }}%; background: {{ color }}"></div></div>
+{% endmacro %}
+
+{% macro badge(tag, label) %}<span class="badge badge-{{ tag }}">{{ label }}</span>{% endmacro %}
+
+{% macro tx_item(t, deletable=False) %}
+<li class="tx-item">
+  <span class="tx-arrow {{ 'in' if t.kind == 'Pemasukan' else 'out' }}">{{ '↗' if t.kind == 'Pemasukan' else '↘' }}</span>
+  <div class="tx-main"><strong>{{ t.category|icon }} {{ t.category }}</strong>
+    <small>{{ t.note or '-' }} · {{ t.tx_date|dateindo }}</small></div>
+  <b class="{{ 'plus' if t.kind == 'Pemasukan' else 'minus' }}">{{ '+' if t.kind == 'Pemasukan' else '-' }}{{ t.amount|rupiah }}</b>
+  {% if deletable %}
+  <form method="post" action="{{ url_for('transactions.delete', tx_id=t.id) }}" data-confirm="Hapus transaksi ini?">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn-icon" title="Hapus">🗑</button></form>
+  {% endif %}
+</li>
+{% endmacro %}

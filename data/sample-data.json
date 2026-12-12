@@ -1,0 +1,752 @@
+{
+  "profile": {
+    "name": "Andi Pratama",
+    "role": "Mahasiswa Kos",
+    "monthlyAllowance": 3000000
+  },
+  "budgets": [
+    {
+      "category": "Makan",
+      "amount": 1200000,
+      "color": "#128568"
+    },
+    {
+      "category": "Transportasi",
+      "amount": 400000,
+      "color": "#357fd6"
+    },
+    {
+      "category": "Kuliah",
+      "amount": 300000,
+      "color": "#8e5bd6"
+    },
+    {
+      "category": "Hiburan",
+      "amount": 250000,
+      "color": "#f0a52b"
+    },
+    {
+      "category": "Kos / Tempat Tinggal",
+      "amount": 900000,
+      "color": "#063f35"
+    },
+    {
+      "category": "Laundry",
+      "amount": 100000,
+      "color": "#17a2b8"
+    },
+    {
+      "category": "Tabungan",
+      "amount": 400000,
+      "color": "#6c8a3b"
+    }
+  ],
+  "transactions": [
+    {
+      "kind": "Pemasukan",
+      "category": "Uang Bulanan",
+      "amount": 3000000,
+      "note": "Kiriman orang tua",
+      "tx_date": "2026-08-01"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-05"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-07"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-09"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-13"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-17"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-19"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-21"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-08-23"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 78000,
+      "note": "Makan",
+      "tx_date": "2026-08-25"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-08-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-08-06"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-08-09"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-08-12"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-08-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-08-18"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-08-21"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 37000,
+      "note": "Ongkos",
+      "tx_date": "2026-08-24"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 73000,
+      "note": "Fotokopi modul",
+      "tx_date": "2026-08-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 73000,
+      "note": "Fotokopi modul",
+      "tx_date": "2026-08-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 74000,
+      "note": "Fotokopi modul",
+      "tx_date": "2026-08-19"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 60000,
+      "note": "Nongkrong",
+      "tx_date": "2026-08-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 60000,
+      "note": "Nongkrong",
+      "tx_date": "2026-08-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 60000,
+      "note": "Nongkrong",
+      "tx_date": "2026-08-19"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kos / Tempat Tinggal",
+      "amount": 800000,
+      "note": "Bayar kos",
+      "tx_date": "2026-08-02"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Laundry",
+      "amount": 30000,
+      "note": "Laundry",
+      "tx_date": "2026-08-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Laundry",
+      "amount": 30000,
+      "note": "Laundry",
+      "tx_date": "2026-08-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Tabungan",
+      "amount": 300000,
+      "note": "Setor tabungan",
+      "tx_date": "2026-08-03"
+    },
+    {
+      "kind": "Pemasukan",
+      "category": "Uang Bulanan",
+      "amount": 3000000,
+      "note": "Kiriman orang tua",
+      "tx_date": "2026-09-01"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-04"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-05"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-06"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-07"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-08"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-09"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-10"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-12"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-13"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 84000,
+      "note": "Makan",
+      "tx_date": "2026-09-14"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-09-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-05"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-07"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-09"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-13"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 39000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-17"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 38000,
+      "note": "Ongkos",
+      "tx_date": "2026-09-19"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 85000,
+      "note": "Buku & fotokopi",
+      "tx_date": "2026-09-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 85000,
+      "note": "Buku & fotokopi",
+      "tx_date": "2026-09-09"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 85000,
+      "note": "Buku & fotokopi",
+      "tx_date": "2026-09-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 85000,
+      "note": "Buku & fotokopi",
+      "tx_date": "2026-09-21"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 70000,
+      "note": "Nonton & jajan",
+      "tx_date": "2026-09-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 70000,
+      "note": "Nonton & jajan",
+      "tx_date": "2026-09-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 70000,
+      "note": "Nonton & jajan",
+      "tx_date": "2026-09-19"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kos / Tempat Tinggal",
+      "amount": 800000,
+      "note": "Bayar kos",
+      "tx_date": "2026-09-02"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Laundry",
+      "amount": 27000,
+      "note": "Laundry",
+      "tx_date": "2026-09-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Laundry",
+      "amount": 27000,
+      "note": "Laundry",
+      "tx_date": "2026-09-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Laundry",
+      "amount": 26000,
+      "note": "Laundry",
+      "tx_date": "2026-09-19"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Tabungan",
+      "amount": 300000,
+      "note": "Setor tabungan",
+      "tx_date": "2026-09-03"
+    },
+    {
+      "kind": "Pemasukan",
+      "category": "Uang Bulanan",
+      "amount": 3000000,
+      "note": "Kiriman orang tua",
+      "tx_date": "2026-10-01"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-05"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-07"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-09"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-13"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-17"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-19"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-21"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 88000,
+      "note": "Makan",
+      "tx_date": "2026-10-23"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Makan",
+      "amount": 82000,
+      "note": "Makan",
+      "tx_date": "2026-10-25"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 40000,
+      "note": "Ongkos",
+      "tx_date": "2026-10-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 40000,
+      "note": "Ongkos",
+      "tx_date": "2026-10-06"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 40000,
+      "note": "Ongkos",
+      "tx_date": "2026-10-09"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 40000,
+      "note": "Ongkos",
+      "tx_date": "2026-10-12"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 40000,
+      "note": "Ongkos",
+      "tx_date": "2026-10-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 40000,
+      "note": "Ongkos",
+      "tx_date": "2026-10-18"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Transportasi",
+      "amount": 40000,
+      "note": "Ongkos",
+      "tx_date": "2026-10-21"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 60000,
+      "note": "Fotokopi modul",
+      "tx_date": "2026-10-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 60000,
+      "note": "Fotokopi modul",
+      "tx_date": "2026-10-11"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kuliah",
+      "amount": 60000,
+      "note": "Fotokopi modul",
+      "tx_date": "2026-10-19"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 68000,
+      "note": "Nongkrong & game",
+      "tx_date": "2026-10-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 68000,
+      "note": "Nongkrong & game",
+      "tx_date": "2026-10-09"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 68000,
+      "note": "Nongkrong & game",
+      "tx_date": "2026-10-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Hiburan",
+      "amount": 66000,
+      "note": "Nongkrong & game",
+      "tx_date": "2026-10-21"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Kos / Tempat Tinggal",
+      "amount": 800000,
+      "note": "Bayar kos",
+      "tx_date": "2026-10-02"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Laundry",
+      "amount": 35000,
+      "note": "Laundry",
+      "tx_date": "2026-10-03"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Laundry",
+      "amount": 35000,
+      "note": "Laundry",
+      "tx_date": "2026-10-15"
+    },
+    {
+      "kind": "Pengeluaran",
+      "category": "Tabungan",
+      "amount": 300000,
+      "note": "Setor tabungan",
+      "tx_date": "2026-10-03"
+    },
+    {
+      "kind": "Pemasukan",
+      "category": "Gaji / Freelance",
+      "amount": 500000,
+      "note": "Freelance desain",
+      "tx_date": "2026-10-15"
+    }
+  ],
+  "goals": [
+    {
+      "title": "Dana Darurat",
+      "target": 3000000,
+      "saved": 1200000,
+      "deadline": "2027-03-31"
+    },
+    {
+      "title": "Laptop Skripsi",
+      "target": 8000000,
+      "saved": 2500000,
+      "deadline": "2027-06-30"
+    },
+    {
+      "title": "Liburan Semester",
+      "target": 2000000,
+      "saved": 2000000,
+      "deadline": "2026-12-20"
+    }
+  ]
+}

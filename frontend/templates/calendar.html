@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tx_item %}
+{% block title %}Kalender{% endblock %}
+{% block heading %}Kalender Keuangan{% endblock %}
+{% block subtitle %}Klik tanggal untuk melihat transaksinya{% endblock %}
+
+{% block content %}
+<section class="grid-calendar">
+  <div class="panel">
+    <div class="row-between cal-nav">
+      <a class="btn small" href="{{ url_for('calendar.index', bulan=prev_month) }}">‹</a>
+      <h2>{{ month_label(month) }}</h2>
+      <span><a class="btn small" href="{{ url_for('calendar.index', bulan=today_month) }}">Hari Ini</a>
+            <a class="btn small" href="{{ url_for('calendar.index', bulan=next_month) }}">›</a></span>
+    </div>
+    <div class="cal-grid">
+      {% for d in ['Sen','Sel','Rab','Kam','Jum','Sab','Min'] %}<div class="cal-head">{{ d }}</div>{% endfor %}
+      {% for week in weeks %}{% for day in week %}
+        {% if day == 0 %}<div class="cal-cell empty"></div>
+        {% else %}
+          {% set ds = month ~ '-' ~ ('%02d'|format(day)) %}
+          {% set info = per_day.get(ds, {}) %}
+          <a class="cal-cell {{ 'today' if ds == today }} {{ 'selected' if ds == selected }}"
+             href="{{ url_for('calendar.index', bulan=month, tgl=ds) }}">
+            <span>{{ day }}</span>
+            <span class="dots">{% if INCOME in info %}<i class="dot in"></i>{% endif %}{% if EXPENSE in info %}<i class="dot out"></i>{% endif %}</span>
+          </a>
+        {% endif %}
+      {% endfor %}{% endfor %}
+    </div>
+    <p class="muted"><i class="dot in"></i> pemasukan &nbsp; <i class="dot out"></i> pengeluaran</p>
+  </div>
+
+  <div class="panel">
+    {% if selected %}
+      <h2>{{ selected|dateindo }}</h2>
+      <p>Masuk <b class="plus">{{ day_income|rupiah }}</b> · Keluar <b class="minus">{{ day_expense|rupiah }}</b></p>
+      <ul class="tx-list">{% for t in day_rows %}{{ tx_item(t) }}{% else %}<li class="muted">Tidak ada transaksi.</li>{% endfor %}</ul>
+      <a class="btn" href="{{ url_for('transactions.index', tgl=selected) }}">Catat di tanggal ini</a>
+    {% else %}<p class="muted">Pilih tanggal pada kalender.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

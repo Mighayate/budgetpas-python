@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_macros.html" import progress, badge, tx_item %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Halo, {{ profile.name.split()[0] }}!{% endblock %}
+{% block subtitle %}Ringkasan keuanganmu · anggaran {{ month_label(month) }}{% endblock %}
+
+{% block content %}
+<section class="cards">
+  <div class="card"><small>Uang Masuk</small><strong class="plus">{{ income|rupiah }}</strong></div>
+  <div class="card"><small>Total Pengeluaran</small><strong class="minus">{{ expense|rupiah }}</strong></div>
+  <div class="card"><small>Sisa Uang</small><strong class="blue">{{ balance|rupiah }}</strong></div>
+  <div class="card"><small>Target Tabungan</small><strong>{{ goals_count }} target</strong></div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Pengeluaran per Kategori</h2>
+    {% if spent_budgets %}
+      <div class="chart-box small"><canvas id="doughnut"></canvas></div>
+      <p class="center muted">Total {{ month_label(month) }}: <b>{{ month_expense|rupiah }}</b></p>
+    {% else %}<p class="muted">Belum ada pengeluaran pada bulan ini.</p>{% endif %}
+  </div>
+
+  <div class="panel">
+    <h2>Ringkasan Anggaran</h2>
+    {% for b in budgets %}
+    <div class="budget-row">
+      <div class="row-between"><span>{{ b.category|icon }} {{ b.category }}</span>
+        <span>{{ b.pct }}% {{ badge(b.tag, b.label) }}</span></div>
+      {{ progress(b.pct, b.bar) }}
+    </div>
+    {% else %}<p class="muted">Belum ada anggaran. <a href="{{ url_for('budgets.index') }}">Buat sekarang</a>.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Transaksi Terakhir</h2>
+    <ul class="tx-list">{% for t in recent %}{{ tx_item(t) }}{% else %}<li class="muted">Belum ada transaksi.</li>{% endfor %}</ul>
+  </div>
+  <div class="panel tip"><h2>💡 Tips Finansial</h2><p>{{ tip }}</p></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if spent_budgets %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+  drawDoughnut("doughnut", {{ spent_budgets|map(attribute='category')|list|tojson }},
+               {{ spent_budgets|map(attribute='spent')|list|tojson }},
+               {{ spent_budgets|map(attribute='color')|list|tojson }});
+</script>
+{% endif %}
+{% endblock %}

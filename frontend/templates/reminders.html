@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import progress, badge %}
+{% block title %}Pengingat{% endblock %}
+{% block heading %}Pengingat Anggaran{% endblock %}
+{% block subtitle %}Peringatan dini · {{ month_label(month) }}{% endblock %}
+
+{% block content %}
+{% if danger or warning %}
+<div class="flash flash-{{ 'error' if danger else 'warning' }}">
+  ⚠ {{ danger }} pos melebihi anggaran dan {{ warning }} pos hampir habis. Segera atur pengeluaranmu.</div>
+{% else %}
+<div class="flash flash-success">✔ Semua anggaran masih aman.</div>
+{% endif %}
+
+<div class="legend">
+  {{ badge('green', 'Aman: di bawah 80%') }} {{ badge('yellow', 'Hampir habis: 80% – 99%') }} {{ badge('red', 'Melebihi: 100% ke atas') }}
+</div>
+
+<section class="grid-3">
+  {% for b in budgets|sort(attribute='pct', reverse=True) %}
+  <div class="panel budget-card tag-{{ b.tag }}">
+    <div class="row-between"><h3>{{ b.category|icon }} {{ b.category }}</h3>{{ badge(b.tag, b.label) }}</div>
+    <p><b>{{ b.pct }}%</b> <span class="muted">· {{ b.spent|rupiah }} / {{ b.amount|rupiah }}</span></p>
+    {{ progress(b.pct, b.bar) }}
+  </div>
+  {% else %}<p class="muted">Belum ada anggaran.</p>{% endfor %}
+</section>
+{% endblock %}

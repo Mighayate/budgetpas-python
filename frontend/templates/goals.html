@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import progress, badge %}
+{% block title %}Target Tabungan{% endblock %}
+{% block heading %}Target Tabungan{% endblock %}
+{% block subtitle %}Terkumpul {{ total_saved|rupiah }} dari {{ total_target|rupiah }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Buat Target Baru</h2>
+  <form method="post" class="form-row">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Nama target <input name="title" required placeholder="mis. Dana Darurat"></label>
+    <label>Nominal target <input name="target" data-rupiah required placeholder="Rp 0"></label>
+    <label>Tenggat <input type="date" name="deadline"></label>
+    <button class="btn">Buat Target</button>
+  </form>
+</section>
+
+<section class="grid-3">
+  {% for g in goals %}
+  <div class="panel goal-card">
+    <div class="row-between"><h3>◎ {{ g.title }}</h3>{% if g.pct >= 100 %}{{ badge('green', 'Tercapai!') }}{% endif %}</div>
+    <p><b>{{ g.saved|rupiah }}</b> <span class="muted">dari {{ g.target|rupiah }}</span></p>
+    {{ progress(g.pct, '#357fd6') }}
+    <div class="row-between"><small>{{ g.pct }}%</small><small>{{ ('Tenggat ' ~ (g.deadline|dateindo)) if g.deadline else 'Tanpa tenggat' }}</small></div>
+    {% if g.pct < 100 %}
+    <form method="post" action="{{ url_for('goals.add_savings', goal_id=g.id) }}" class="inline-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input name="amount" data-rupiah placeholder="Rp 0" required><button class="btn small">＋ Tambah Tabungan</button></form>
+    {% endif %}
+    <form method="post" action="{{ url_for('goals.delete', goal_id=g.id) }}" data-confirm="Hapus target {{ g.title }}?">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn-link danger">Hapus</button></form>
+  </div>
+  {% else %}<p class="muted">Belum ada target tabungan.</p>{% endfor %}
+</section>
+{% endblock %}

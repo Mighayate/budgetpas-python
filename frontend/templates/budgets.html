@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import progress, badge %}
+{% block title %}Anggaran Bulanan{% endblock %}
+{% block heading %}Anggaran Bulanan{% endblock %}
+{% block subtitle %}Batas pengeluaran per kategori · {{ month_label(month) }}{% endblock %}
+
+{% block content %}
+<section class="cards three">
+  <div class="card"><small>Total Anggaran</small><strong>{{ total|rupiah }}</strong></div>
+  <div class="card"><small>Total Terpakai</small><strong class="minus">{{ spent|rupiah }}</strong></div>
+  <div class="card"><small>Sisa Anggaran</small><strong class="plus">{{ remaining|rupiah }}</strong></div>
+</section>
+
+<section class="panel">
+  <h2>Tambah / Ubah Anggaran</h2>
+  <p class="muted">Isi nama kategori yang sudah ada untuk mengubah nominalnya.</p>
+  <form method="post" class="form-row">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Kategori <input name="category" list="cats" required placeholder="mis. Makan"></label>
+    <datalist id="cats">{% for c in categories %}<option value="{{ c }}">{% endfor %}</datalist>
+    <label>Batas per bulan <input name="amount" data-rupiah required placeholder="Rp 0"></label>
+    <label>Warna
+      <span class="swatches">
+        <input type="color" name="color" id="color" value="{{ palette[0] }}">
+        {% for c in palette %}<button type="button" class="swatch" data-color="{{ c }}" style="background:{{ c }}"></button>{% endfor %}
+      </span>
+    </label>
+    <button class="btn">Simpan</button>
+  </form>
+</section>
+
+<section class="grid-3">
+  {% for b in budgets %}
+  <div class="panel budget-card">
+    <div class="row-between"><h3>{{ b.category|icon }} {{ b.category }}</h3>{{ badge(b.tag, b.label) }}</div>
+    <p><b>{{ b.spent|rupiah }}</b> <span class="muted">dari {{ b.amount|rupiah }}</span></p>
+    {{ progress(b.pct, b.bar) }}
+    <div class="row-between"><small>{{ b.pct }}% terpakai</small>
+      <small>{{ 'Sisa ' ~ (b.remaining|rupiah) if b.remaining >= 0 else 'Lebih ' ~ ((-b.remaining)|rupiah) }}</small></div>
+    <form method="post" action="{{ url_for('budgets.delete', budget_id=b.id) }}" data-confirm="Hapus anggaran {{ b.category }}?">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn-link danger">Hapus</button></form>
+  </div>
+  {% else %}<p class="muted">Belum ada anggaran.</p>{% endfor %}
+</section>
+{% endblock %}

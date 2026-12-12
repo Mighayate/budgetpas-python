@@ -1,0 +1,32 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE folders
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs & temp files
+*.log
+tmp/
+temp/
+
+# Python artifacts (in case someone runs a local server)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.db
+*.sqlite3
+
+# Node artifacts (if someone uses a static tool)
+node_modules/
+package-lock.json
+budgetpas.db
+budgetpas.old.db
+.secret_key
